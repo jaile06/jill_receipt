@@ -1,13 +1,19 @@
-<h3 class="my-3 text-center"><{$smarty.const._MD_JILLRECEIPT_CHECK}></h3>
+<div class="mb-4">
+    <h3 class="my-0 text-dark fw-bold mb-3">
+        <i class="fa-solid fa-clipboard-check text-primary me-2" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_CHECK}>
+    </h3>
 
-<!--依狀態切換清單-->
-<ul class="nav nav-tabs my-3" role="tablist">
-    <{foreach from=$statusArr key=code item=status_name}>
-        <li class="nav-item" role="presentation">
-            <a class="nav-link <{if $now_status == $code}>active<{/if}>" href="<{$xoops_url}>/modules/jill_receipt/index.php?op=jill_receipt_check&status=<{$code}>" role="tab" <{if $now_status == $code}>aria-selected="true"<{else}>aria-selected="false"<{/if}>><{$status_name}></a>
-        </li>
-    <{/foreach}>
-</ul>
+    <!--依狀態切換清單-->
+    <ul class="nav nav-pills my-3 gap-2" role="tablist">
+        <{foreach from=$statusArr key=code item=status_name}>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link rounded-pill px-3 py-2 <{if $now_status == $code}>active shadow-sm<{else}>bg-light text-dark border<{/if}>" href="<{$xoops_url}>/modules/jill_receipt/index.php?op=jill_receipt_check&status=<{$code}>" role="tab" <{if $now_status == $code}>aria-selected="true"<{else}>aria-selected="false"<{/if}>>
+                    <span class="badge badge-status-<{$code}> me-1">&bull;</span> <{$status_name}>
+                </a>
+            </li>
+        <{/foreach}>
+    </ul>
+</div>
 
 <{if $all_jill_receipt|default:false}>
 
@@ -21,51 +27,58 @@
         </form>
     <{/foreach}>
 
-    <table class="table table-sm table-striped table-hover align-middle">
-        <caption style="caption-side: top;" class="visually-hidden"><{$smarty.const._MD_JILLRECEIPT_CHECK}></caption>
-        <thead>
-            <tr>
-                <th scope="col" data-field="create_date" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_CREATE_DATE}></th>
-                <th scope="col" data-field="account" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_ACCOUNT}></th>
-                <th scope="col" data-field="unit" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_UNIT}></th>
-                <th scope="col" data-field="title" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_TITLE}></th>
-                <th scope="col" data-field="amount" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_AMOUNT}></th>
-                <th scope="col" data-field="uid" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_UID}></th>
-                <th scope="col" data-field="in_date" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_IN_DATE}></th>
-                <th scope="col" data-field="tax_id" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_TAX_ID}></th>
-                <th scope="col" data-field="status" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_STATUS}></th>
-                <th scope="col" data-field="note" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_NOTE}></th>
-                <th scope="col" class="nowrap c text-center"><{$smarty.const._TAD_FUNCTION}></th>
-            </tr>
-        </thead>
-        <tbody>
-            <{foreach from=$all_jill_receipt key=k item=data name=all_jill_receipt}>
+    <div class="receipt-card p-3 mb-4">
+        <table class="table table-sm table-receipt table-hover align-middle mb-0">
+            <caption style="caption-side: top;" class="visually-hidden"><{$smarty.const._MD_JILLRECEIPT_CHECK}></caption>
+            <thead>
                 <tr>
-                    <td class="nowrap text-center"><{$data.create_date}></td>
-                    <td><a href="<{$xoops_url}>/modules/jill_receipt/index.php?rsn=<{$data.rsn}>"><{$data.account_name}></a></td>
-                    <td><{$data.unit}></td>
-                    <td><{$data.title}></td>
-                    <td class="text-end"><{$data.amount}></td>
-                    <td class="text-center"><{$data.uid_name}></td>
-
-                    <!--審核欄位：用 form 屬性關聯到上方的隱藏 form-->
-                    <td><input type="text" name="in_date" value="<{$data.in_date}>" class="form-control form-control-sm" placeholder="<{$smarty.const._MD_JILLRECEIPT_DATE_PLACEHOLDER}>" aria-label="<{$smarty.const._MD_JILLRECEIPT_IN_DATE}>" onClick="WdatePicker({dateFmt:'yyyy-MM-dd'})" form="chk_<{$data.rsn}>"></td>
-                    <td><input type="text" name="tax_id" value="<{$data.tax_id}>" class="form-control form-control-sm" placeholder="<{$smarty.const._MD_JILLRECEIPT_TAX_PLACEHOLDER}>" aria-label="<{$smarty.const._MD_JILLRECEIPT_TAX_ID}>" form="chk_<{$data.rsn}>"></td>
-                    <td>
-                        <select name="status" class="form-select form-select-sm" aria-label="<{$smarty.const._MD_JILLRECEIPT_STATUS}>" form="chk_<{$data.rsn}>">
-                            <{foreach from=$statusArr key=code item=sname}>
-                                <option value="<{$code}>" <{if $data.status == $code}>selected<{/if}>><{$sname}></option>
-                            <{/foreach}>
-                        </select>
-                    </td>
-                    <td><input type="text" name="note" value="<{$data.note}>" class="form-control form-control-sm" aria-label="<{$smarty.const._MD_JILLRECEIPT_NOTE}>" form="chk_<{$data.rsn}>"></td>
-                    <td class="text-center"><button type="submit" form="chk_<{$data.rsn}>" class="btn btn-sm btn-primary" aria-label="<{$smarty.const._TAD_SAVE}>"><i class="fa fa-save" aria-hidden="true"></i></button></td>
+                    <th scope="col" data-field="create_date" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_CREATE_DATE}></th>
+                    <th scope="col" data-field="account" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_ACCOUNT}></th>
+                    <th scope="col" data-field="unit" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_UNIT}></th>
+                    <th scope="col" data-field="title" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_TITLE}></th>
+                    <th scope="col" data-field="amount" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_AMOUNT}></th>
+                    <th scope="col" data-field="uid" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPT_UID}></th>
+                    <th scope="col" data-field="in_date" data-sortable="true" class="nowrap c text-center" style="min-width: 130px;"><{$smarty.const._MD_JILLRECEIPT_IN_DATE}></th>
+                    <th scope="col" data-field="tax_id" data-sortable="true" class="nowrap c text-center" style="min-width: 120px;"><{$smarty.const._MD_JILLRECEIPT_TAX_ID}></th>
+                    <th scope="col" data-field="status" data-sortable="true" class="nowrap c text-center" style="min-width: 120px;"><{$smarty.const._MD_JILLRECEIPT_STATUS}></th>
+                    <th scope="col" data-field="note" data-sortable="true" class="nowrap c text-center" style="min-width: 140px;"><{$smarty.const._MD_JILLRECEIPT_NOTE}></th>
+                    <th scope="col" class="nowrap c text-center"><{$smarty.const._TAD_FUNCTION}></th>
                 </tr>
-            <{/foreach}>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                <{foreach from=$all_jill_receipt key=k item=data name=all_jill_receipt}>
+                    <tr>
+                        <td class="nowrap text-center text-muted"><{$data.create_date}></td>
+                        <td><a href="<{$xoops_url}>/modules/jill_receipt/index.php?rsn=<{$data.rsn}>" class="fw-semibold text-decoration-none"><{$data.account_name}></a></td>
+                        <td><span class="badge bg-light text-dark border"><{$data.unit}></span></td>
+                        <td><{$data.title}></td>
+                        <td class="text-end nowrap"><span class="receipt-amount"><{$data.amount|number_format:0}></span></td>
+                        <td class="text-center nowrap"><i class="fa fa-user-circle text-secondary me-1" aria-hidden="true"></i><{$data.uid_name}></td>
+
+                        <!--審核欄位：用 form 屬性關聯到上方的隱藏 form-->
+                        <td><input type="text" name="in_date" value="<{$data.in_date}>" class="form-control form-control-sm border-secondary-subtle" placeholder="<{$smarty.const._MD_JILLRECEIPT_DATE_PLACEHOLDER}>" aria-label="<{$smarty.const._MD_JILLRECEIPT_IN_DATE}>" onClick="WdatePicker({dateFmt:'yyyy-MM-dd'})" form="chk_<{$data.rsn}>"></td>
+                        <td><input type="text" name="tax_id" value="<{$data.tax_id}>" class="form-control form-control-sm border-secondary-subtle font-monospace" placeholder="<{$smarty.const._MD_JILLRECEIPT_TAX_PLACEHOLDER}>" aria-label="<{$smarty.const._MD_JILLRECEIPT_TAX_ID}>" form="chk_<{$data.rsn}>"></td>
+                        <td>
+                            <select name="status" class="form-select form-select-sm border-secondary-subtle" aria-label="<{$smarty.const._MD_JILLRECEIPT_STATUS}>" form="chk_<{$data.rsn}>">
+                                <{foreach from=$statusArr key=code item=sname}>
+                                    <option value="<{$code}>" <{if $data.status == $code}>selected<{/if}>><{$sname}></option>
+                                <{/foreach}>
+                            </select>
+                        </td>
+                        <td><input type="text" name="note" value="<{$data.note}>" class="form-control form-control-sm border-secondary-subtle" placeholder="<{$smarty.const._MD_JILLRECEIPT_NOTE}>" aria-label="<{$smarty.const._MD_JILLRECEIPT_NOTE}>" form="chk_<{$data.rsn}>"></td>
+                        <td class="text-center nowrap">
+                            <button type="submit" form="chk_<{$data.rsn}>" class="btn btn-sm btn-primary shadow-sm" aria-label="<{$smarty.const._TAD_SAVE}>">
+                                <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+                            </button>
+                        </td>
+                    </tr>
+                <{/foreach}>
+            </tbody>
+        </table>
+    </div>
 <{else}>
-    <div class="alert alert-secondary text-center text-dark my-3">
-        <p class="fs-5 fw-bold my-0"><{$smarty.const._TAD_EMPTY}></p>
+    <div class="receipt-card p-5 text-center my-4">
+        <i class="fa-regular fa-circle-check fa-3x text-muted mb-3" aria-hidden="true"></i>
+        <p class="fs-5 text-secondary my-0"><{$smarty.const._TAD_EMPTY}></p>
     </div>
 <{/if}>

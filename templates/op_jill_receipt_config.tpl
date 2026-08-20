@@ -1,48 +1,58 @@
 <form action="<{$smarty.server.PHP_SELF|escape}>" method="post" id="myForm">
-    <div class="card">
-        <div class="card-header fw-bold fs-5">
-            <i class="fa fa-cog" aria-hidden="true"></i> <{$smarty.const._MD_JILLRECEIPT_CONFIG}>
+    <div class="receipt-card max-w-800 overflow-hidden mb-4">
+        <div class="receipt-header">
+            <h4 class="my-0 text-dark fw-bold fs-5">
+                <i class="fa-solid fa-gear text-primary me-2" aria-hidden="true"></i> <{$smarty.const._MD_JILLRECEIPT_CONFIG}>
+            </h4>
         </div>
-        <div class="card-body">
+        <div class="p-4">
 
             <!--入款帳戶-->
-            <div class="mb-1">
-                <label class="form-label fw-bold" for="account_set"><{$smarty.const._MI_JILLRECEIPT_ACCOUNT_SET}></label>
+            <div class="mb-4">
+                <label class="form-label fw-bold" for="account_set">
+                    <i class="fa-solid fa-building-columns text-primary me-1" aria-hidden="true"></i><{$smarty.const._MI_JILLRECEIPT_ACCOUNT_SET}>
+                </label>
                 <!--placeholder 不可放預設值：validationEngine 的 required 會把「值 == placeholder」當成空白-->
                 <textarea name="account_set" id="account_set" rows="3" class="form-control validate[required]" placeholder="<{$smarty.const._MI_JILLRECEIPT_ACCOUNT_SET}>"><{$account_set|escape:'htmlall':'UTF-8'}></textarea>
+                <div class="form-text mt-1 text-muted"><i class="fa-regular fa-circle-question me-1" aria-hidden="true"></i><{$smarty.const._MI_JILLRECEIPT_ACCOUNT_SET_DESC}></div>
             </div>
-            <div class="form-text mb-3"><{$smarty.const._MI_JILLRECEIPT_ACCOUNT_SET_DESC}></div>
 
-            <hr>
+            <hr class="my-4 text-muted">
 
             <!--填報群組-->
-            <div class="mb-1">
-                <span class="form-label fw-bold d-block"><{$smarty.const._MI_JILLRECEIPT_RECEIPT_GROUP}></span>
-                <div class="d-flex flex-wrap gap-3 mt-2">
+            <div class="mb-4">
+                <span class="form-label fw-bold d-block">
+                    <i class="fa-solid fa-users text-primary me-1" aria-hidden="true"></i><{$smarty.const._MI_JILLRECEIPT_RECEIPT_GROUP}>
+                </span>
+                <div class="d-flex flex-wrap gap-3 mt-2 p-3 bg-light rounded border">
                     <{foreach from=$groupArr key=gid item=group_name}>
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" name="receipt_group[]" value="<{$gid}>" id="receipt_group_<{$gid}>" <{if $receipt_group[$gid]|default:false}>checked<{/if}>>
-                            <label class="form-check-label" for="receipt_group_<{$gid}>"><{$group_name}></label>
+                            <label class="form-check-label user-select-none" for="receipt_group_<{$gid}>"><{$group_name}></label>
                         </div>
                     <{/foreach}>
                 </div>
+                <div class="form-text mt-1 text-muted"><i class="fa-regular fa-circle-question me-1" aria-hidden="true"></i><{$smarty.const._MI_JILLRECEIPT_RECEIPT_GROUP_DESC}></div>
             </div>
-            <div class="form-text mb-3"><{$smarty.const._MI_JILLRECEIPT_RECEIPT_GROUP_DESC}></div>
 
-            <hr>
+            <hr class="my-4 text-muted">
 
             <!--審核人 Email-->
-            <div class="form-floating mb-1">
+            <div class="mb-4">
+                <label class="form-label fw-bold" for="receipt_manager">
+                    <i class="fa-solid fa-envelope-circle-check text-primary me-1" aria-hidden="true"></i><{$smarty.const._MI_JILLRECEIPT_RECEIPT_MANAGER}>
+                </label>
                 <input type="text" name="receipt_manager" id="receipt_manager" class="form-control" value="<{$receipt_manager|escape:'htmlall':'UTF-8'}>" placeholder="<{$smarty.const._MI_JILLRECEIPT_RECEIPT_MANAGER}>">
-                <label for="receipt_manager"><{$smarty.const._MI_JILLRECEIPT_RECEIPT_MANAGER}></label>
+                <div class="form-text mt-1 text-muted"><i class="fa-regular fa-circle-question me-1" aria-hidden="true"></i><{$smarty.const._MI_JILLRECEIPT_RECEIPT_MANAGER_DESC}></div>
             </div>
-            <div class="form-text mb-3"><{$smarty.const._MI_JILLRECEIPT_RECEIPT_MANAGER_DESC}></div>
 
             <!--送出-->
-            <div class="bar text-center my-3">
+            <div class="text-center mt-4 pt-2">
                 <{$token_form|default:''}>
                 <input type="hidden" name="op" value="save_config">
-                <button type="submit" class="btn btn-primary"><i class="fa fa-floppy-disk" aria-hidden="true"></i> <{$smarty.const._TAD_SAVE}></button>
+                <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                    <i class="fa-solid fa-floppy-disk me-1" aria-hidden="true"></i> <{$smarty.const._TAD_SAVE}>
+                </button>
             </div>
         </div>
     </div>
