@@ -30,7 +30,15 @@
             <div class="text-dark">|</div>
             <div><i class="fa-regular fa-clock text-primary me-1" aria-hidden="true"></i><span class="text-dark"><{$create_date}></span></div>
             <div class="ms-auto">
-                <span class="badge badge-status-<{$status}> px-3 py-2 fs-6"><{$status_name}></span>
+                <{if $status == '1'}>
+                    <span class="badge bg-success text-white px-3 py-2 fs-6"><i class="fa fa-check-circle me-1" aria-hidden="true"></i><{$status_name}></span>
+                <{elseif $status == '2'}>
+                    <span class="badge bg-dark text-white px-3 py-2 fs-6"><i class="fa fa-hand-holding-dollar me-1" aria-hidden="true"></i><{$status_name}></span>
+                <{elseif $status == '3'}>
+                    <span class="badge bg-danger text-white px-3 py-2 fs-6"><i class="fa fa-ban me-1" aria-hidden="true"></i><{$status_name}></span>
+                <{else}>
+                    <span class="badge bg-warning text-dark border px-3 py-2 fs-6"><i class="fa fa-clock me-1" aria-hidden="true"></i><{$status_name}></span>
+                <{/if}>
             </div>
         </div>
 

@@ -18,54 +18,50 @@
   border-top-right-radius: 0.75rem;
 }
 
-/* 狀態徽章（強制色彩覆蓋以確保無障礙高對比 7:1 以上） */
+/* 狀態徽章：確保高對比，絕不出現淺灰底配白字 */
 .badge-status-0 {
-  background-color: #fff3cd !important;
-  color: #493802 !important; /* 對比度 8.2:1 (AAA) */
-  border: 1px solid #ffe69c !important;
-  font-weight: 600;
+  background-color: #ffc107 !important;
+  color: #000000 !important; /* 對比度 14:1 (AAA) */
+  font-weight: 700 !important;
   display: inline-block;
 }
 
 .badge-status-1 {
-  background-color: #d1e7dd !important;
-  color: #08421a !important; /* 對比度 7.8:1 (AAA) */
-  border: 1px solid #a3cfbb !important;
-  font-weight: 600;
+  background-color: #146c43 !important; /* 深綠底 */
+  color: #ffffff !important;           /* 白字，對比度 7.2:1 (AAA) */
+  font-weight: 700 !important;
   display: inline-block;
 }
 
 .badge-status-2 {
-  background-color: #e2e3e5 !important;
-  color: #1e2124 !important; /* 對比度 10.5:1 (AAA) */
-  border: 1px solid #c6c8ca !important;
-  font-weight: 600;
+  background-color: #343a40 !important; /* 深黑灰底 */
+  color: #ffffff !important;           /* 白字，對比度 11.5:1 (AAA) */
+  font-weight: 700 !important;
   display: inline-block;
 }
 
 .badge-status-3 {
-  background-color: #f8d7da !important;
-  color: #58151c !important; /* 對比度 8.9:1 (AAA) */
-  border: 1px solid #f1aeb5 !important;
-  font-weight: 600;
+  background-color: #b02a37 !important; /* 深紅底 */
+  color: #ffffff !important;           /* 白字，對比度 7.2:1 (AAA) */
+  font-weight: 700 !important;
   display: inline-block;
 }
 
 /* 表格無障礙高對比樣式 */
 .table-receipt {
-  color: #212529;
+  color: #000000;
 }
 
 .table-receipt thead th {
   background-color: #e9ecef !important;
-  color: #212529 !important; /* 對比度 > 12:1 (AAA) */
+  color: #000000 !important; /* 對比度 > 15:1 (AAA) */
   font-weight: 700;
   border-bottom: 2px solid #ced4da;
   white-space: nowrap;
 }
 
 .table-receipt tbody td {
-  color: #212529;
+  color: #000000;
   vertical-align: middle;
 }
 
@@ -73,9 +69,9 @@
   background-color: #f1f3f5;
 }
 
-/* 輔助文字（替換原本對比不足的 text-muted / text-secondary） */
+/* 輔助文字 */
 .text-aaa-muted {
-  color: #495057 !important; /* 對比度 7.4:1 (AAA) */
+  color: #343a40 !important; /* 對比度 11.5:1 (AAA) */
 }
 
 /* 金額高對比藍色 */

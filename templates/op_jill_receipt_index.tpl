@@ -40,7 +40,15 @@
                         <td class="nowrap text-center text-dark"><{$data.in_date}></td>
                         <td class="text-center font-monospace text-dark"><{$data.tax_id}></td>
                         <td class="text-center nowrap">
-                            <span class="badge badge-status-<{$data.status}> px-2 py-1"><{$data.status_name}></span>
+                            <{if $data.status == '1'}>
+                                <span class="badge bg-success text-white px-2 py-1"><i class="fa fa-check-circle me-1" aria-hidden="true"></i><{$data.status_name}></span>
+                            <{elseif $data.status == '2'}>
+                                <span class="badge bg-dark text-white px-2 py-1"><i class="fa fa-hand-holding-dollar me-1" aria-hidden="true"></i><{$data.status_name}></span>
+                            <{elseif $data.status == '3'}>
+                                <span class="badge bg-danger text-white px-2 py-1"><i class="fa fa-ban me-1" aria-hidden="true"></i><{$data.status_name}></span>
+                            <{else}>
+                                <span class="badge bg-warning text-dark border px-2 py-1"><i class="fa fa-clock me-1" aria-hidden="true"></i><{$data.status_name}></span>
+                            <{/if}>
                         </td>
                         <td class="text-dark"><{$data.note}></td>
                         <td class="nowrap text-center">
