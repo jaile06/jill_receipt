@@ -3,8 +3,10 @@
 
 require_once dirname(dirname(__DIR__)) . '/mainfile.php';
 
-// 確保語言常數在 Tools 任何靜態方法被呼叫前就已定義
-// PHP 8+ 未定義常數會直接拋 Error，不能依賴 XOOPS 延遲載入
-xoops_loadLanguage('main', 'jill_receipt');
+// xoops_loadLanguage() 依賴 _LANGCODE，在 XOOPS header.php 執行前尚未定義
+// 改用直接 require_once，確保語言常數在任何靜態方法被呼叫前就已就緒
+if (!defined('_MD_JILLRECEIPT_STATUS0')) {
+    require_once __DIR__ . '/language/tchinese_utf8/main.php';
+}
 
 require_once "interface.php";
