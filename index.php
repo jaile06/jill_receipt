@@ -13,6 +13,17 @@ use XoopsModules\Tadtools\FancyBox;
 
 /*-----------引入檔案區--------------*/
 require_once __DIR__ . '/header.php';
+
+//審核清單表單儲存：在進入 XOOPS 樣板引擎之前攔截（需 redirect）
+if (Request::getString('op') === 'jill_receipt_check_update') {
+    Utility::xoops_security_check(__FILE__, __LINE__);
+    $rsn       = Request::getInt('rsn');
+    $statusTab = Request::getString('status_tab', '0');
+    Jill_receipt::save_check($rsn);
+    header("location: {$_SERVER['PHP_SELF']}?op=jill_receipt_check&status={$statusTab}");
+    exit;
+}
+
 $GLOBALS['xoopsOption']['template_main'] = 'jill_receipt_index.tpl';
 require_once XOOPS_ROOT_PATH . '/header.php';
 

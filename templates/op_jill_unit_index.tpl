@@ -15,54 +15,59 @@
 
     <div id="jill_unit_save_msg"></div>
 
-    <table data-toggle="table" data-pagination="true" data-search="true" data-mobile-responsive="true" class="table table-sm table-striped table-hover">
+    <table data-toggle="table" data-pagination="true" data-search="true" data-mobile-responsive="true" class="table table-sm table-striped table-hover align-middle">
+        <caption style="caption-side: top;" class="visually-hidden"><{$smarty.const._MD_JILLRECEIPT_UNIT_SET}></caption>
         <thead>
             <tr>
-            <!--補助單位-->
-            <th data-field="unit" data-sortable="true" class="nowrap c"><{$smarty.const._MD_JILLRECEIPTJILL_UNIT_UNIT}></th>
-            <!--單位代碼-->
-            <th data-field="unit_code" data-sortable="true" class="nowrap c"><{$smarty.const._MD_JILLRECEIPTJILL_UNIT_UNIT_CODE}></th>
+                <!--補助單位-->
+                <th scope="col" data-field="unit" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPTJILL_UNIT_UNIT}></th>
+                <!--單位代碼-->
+                <th scope="col" data-field="unit_code" data-sortable="true" class="nowrap c text-center"><{$smarty.const._MD_JILLRECEIPTJILL_UNIT_UNIT_CODE}></th>
                 <{if $smarty.session.jill_receipt_adm|default:false}>
-                    <th><{$smarty.const._TAD_FUNCTION}></th>
+                    <th scope="col" class="nowrap c text-center"><{$smarty.const._TAD_FUNCTION}></th>
                 <{/if}>
             </tr>
         </thead>
-        <{foreach from=$all_jill_unit key=k item=data name=all_jill_unit}>
-            <tr>
-            <!--補助單位-->
-            <td><a href="<{$xoops_url}>/modules/jill_receipt/set.php?usn=<{$data.usn}>"><{$data.unit}></a></td>
+        <tbody id="jill_unit_sort">
+            <{foreach from=$all_jill_unit key=k item=data name=all_jill_unit}>
+                <tr id="tr_<{$data.usn}>">
+                    <!--補助單位-->
+                    <td><a href="<{$xoops_url}>/modules/jill_receipt/set.php?usn=<{$data.usn}>"><{$data.unit}></a></td>
 
-            <!--單位代碼-->
-            <td><{$data.unit_code}></td>
+                    <!--單位代碼-->
+                    <td class="text-center"><{$data.unit_code}></td>
 
-                <{if $smarty.session.jill_receipt_adm|default:false}>
-                    <td>
-                        <a href="javascript:jill_unit_destroy_func(<{$data.usn}>);" class="btn btn-sm btn-danger" title="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash"></i></a>
-                        <a href="<{$xoops_url}>/modules/jill_receipt/set.php?op=jill_unit_edit&usn=<{$data.usn}>" class="btn btn-sm btn-warning" title="<{$smarty.const._TAD_EDIT}>"><i class="fa fa-pencil"></i></a>
-                        <i class="fa fa-sort" aria-hidden="true" title="$tad_sortable"></i>
-                    </td>
-                <{/if}>
-            </tr>
-        <{/foreach}>
+                    <{if $smarty.session.jill_receipt_adm|default:false}>
+                        <td class="text-center nowrap">
+                            <a href="javascript:jill_unit_destroy_func(<{$data.usn}>);" class="btn btn-sm btn-danger" aria-label="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></a>
+                            <a href="<{$xoops_url}>/modules/jill_receipt/set.php?op=jill_unit_edit&usn=<{$data.usn}>" class="btn btn-sm btn-warning" aria-label="<{$smarty.const._TAD_EDIT}>"><i class="fa fa-pencil" aria-hidden="true"></i></a>
+                            <i class="fa fa-sort" aria-hidden="true" style="cursor: move;"></i>
+                        </td>
+                    <{/if}>
+                </tr>
+            <{/foreach}>
+        </tbody>
     </table>
 
     <{if $smarty.session.jill_receipt_adm|default:false}>
         <div class="text-end my-3">
-            <a href="<{$xoops_url}>/modules/jill_receipt/set.php?op=jill_unit_create" class="btn btn-info">
-                <i class="fa fa-plus"></i> <{$smarty.const._TAD_ADD}>
+            <a href="<{$xoops_url}>/modules/jill_receipt/set.php?op=jill_unit_create" class="btn btn-primary">
+                <i class="fa fa-plus" aria-hidden="true"></i> <{$smarty.const._TAD_ADD}>
             </a>
         </div>
     <{/if}>
 
     <div class="bar"><{$bar|default:''}></div>
 <{else}>
-    <div class="alert alert-warning text-center">
+    <div class="alert alert-secondary text-center text-dark my-3">
         <{if $smarty.session.jill_receipt_adm|default:false}>
-            <a href="<{$xoops_url}>/modules/jill_receipt/set.php?op=jill_unit_create" class="btn btn-info">
-                <i class="fa fa-plus"></i> <{$smarty.const._TAD_ADD}>
-            </a>
+            <div class="my-2">
+                <a href="<{$xoops_url}>/modules/jill_receipt/set.php?op=jill_unit_create" class="btn btn-primary">
+                    <i class="fa fa-plus" aria-hidden="true"></i> <{$smarty.const._TAD_ADD}>
+                </a>
+            </div>
         <{else}>
-            <h3><{$smarty.const._TAD_EMPTY}></h3>
+            <p class="fs-5 fw-bold my-0"><{$smarty.const._TAD_EMPTY}></p>
         <{/if}>
     </div>
 <{/if}>

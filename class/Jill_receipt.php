@@ -10,7 +10,6 @@ use XoopsModules\Jill_receipt\Tools;
 use XoopsModules\Tadtools\TadUpFiles;
 use XoopsModules\Tadtools\FormValidator;
 use XoopsModules\Tadtools\My97DatePicker;
-use XoopsModules\Tadtools\Jeditable;
 
 
 
@@ -216,6 +215,11 @@ class Jill_receipt
         //編輯既有資料時，只有本人或管理員可以改
         if (!empty($jill_receipt)) {
             Tools::chk('owner', (int) $jill_receipt['uid']);
+
+            //一般使用者只有「尚未製單」才能編輯，管理員不受限
+            if ($jill_receipt['status'] !== '0' && !Tools::can('admin')) {
+                redirect_header($_SERVER['PHP_SELF'], 3, _MD_JILLRECEIPT_NOPERM);
+            }
         }
 
         //預設值設定
@@ -324,6 +328,11 @@ class Jill_receipt
         if (!empty($where_arr['rsn'])) {
             $owner = self::get(['rsn' => $where_arr['rsn']], [], '');
             Tools::chk('owner', (int) ($owner['uid'] ?? 0));
+
+            //一般使用者只有「尚未製單」才能更新，管理員不受限
+            if (($owner['status'] ?? '0') !== '0' && !Tools::can('admin')) {
+                redirect_header($_SERVER['PHP_SELF'], 3, _MD_JILLRECEIPT_NOPERM);
+            }
         } else {
             Tools::chk('admin');
         }
@@ -375,6 +384,11 @@ class Jill_receipt
         $owner = self::get(['rsn' => $rsn], [], '');
         Tools::chk('owner', (int) ($owner['uid'] ?? 0));
 
+        //一般使用者只有「尚未製單」才能刪除，管理員不受限
+        if (($owner['status'] ?? '0') !== '0' && !Tools::can('admin')) {
+            redirect_header($_SERVER['PHP_SELF'], 3, _MD_JILLRECEIPT_NOPERM);
+        }
+
         $and = '';
         if($rsn){
         $and .= "and `rsn` = '$rsn'";
@@ -388,7 +402,7 @@ class Jill_receipt
     }
 
 
-    //審核清單：列出指定狀態的所有領據，並開啟審核欄位的就地編輯 Jill_receipt::check()
+    //審核清單：列出指定狀態的所有領據，顯示審核欄位表單 Jill_receipt::check()
     public static function check($status = '0')
     {
         global $xoopsTpl;
@@ -401,57 +415,48 @@ class Jill_receipt
         $xoopsTpl->assign('statusArr', $status_arr);
         $xoopsTpl->assign('now_status', $status);
 
-        //就地編輯：class 名稱即欄位名，對應 save_col() 的白名單
-        $file = XOOPS_URL . '/modules/jill_receipt/save_col_val.php';
-        $jeditable = new Jeditable();
-        $jeditable->setTextCol('.jq_in_date', $file, '80%', '1.2rem', '', '<span class="placeholder">' . _MD_JILLRECEIPT_DATE_PLACEHOLDER . '</span>');
-        $jeditable->setTextCol('.jq_tax_id', $file, '80%', '1.2rem', '', '<span class="placeholder">' . _MD_JILLRECEIPT_TAX_PLACEHOLDER . '</span>');
-        $jeditable->setTextCol('.jq_note', $file, '80%', '1.2rem', '');
-
-        $options = [];
-        foreach ($status_arr as $k => $v) {
-            $options[] = "{$k}:'{$v}'";
-        }
-        $jeditable->setSelectCol('.jq_status', $file, '{' . implode(',', $options) . '}');
-        $jeditable->render();
-
+        //表單需要 token 和日期選擇器
+        Utility::token_form();
+        My97DatePicker::render();
         BootstrapTable::render();
     }
 
 
     /**
-     * 審核清單的就地編輯，只允許審核人改這四個欄位 Jill_receipt::save_col()
-     *
-     * @return string|false 成功時回傳要顯示的值
+     * 審核清單表單儲存：一次更新四個審核欄位 Jill_receipt::save_check()
      */
-    public static function save_col($col, $rsn, $value)
+    public static function save_check($rsn)
     {
         global $xoopsDB;
         Tools::chk('manager');
 
-        //欄位白名單：不在名單內一律不寫，避免任意欄位被竄改
-        if (!in_array($col, ['in_date', 'tax_id', 'status', 'note'], true)) {
-            return false;
-        }
-
         $rsn = (int) $rsn;
         if (empty($rsn)) {
-            return false;
+            return;
         }
 
+        $in_date = Request::getString('in_date');
+        $tax_id  = Request::getString('tax_id');
+        $status  = Request::getString('status', '0');
+        $note    = Request::getString('note');
+
+        //日期格式驗證（允許空值）
+        if ($in_date !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $in_date)) {
+            $in_date = '';
+        }
+        //狀態值域驗證
         $status_arr = Tools::get_status_arr();
-        if ($col === 'status' && !isset($status_arr[(string) $value])) {
-            return false;
-        }
-        if ($col === 'in_date' && $value !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
-            return false;
+        if (!isset($status_arr[(string) $status])) {
+            $status = '0';
         }
 
-        $safe_value = $xoopsDB->escape($value);
-        $sql = "UPDATE `" . $xoopsDB->prefix("jill_receipt") . "` SET `{$col}` = '{$safe_value}' WHERE `rsn` = '{$rsn}'";
+        $sql = "UPDATE `" . $xoopsDB->prefix('jill_receipt') . "` SET
+            `in_date`  = '" . $xoopsDB->escape($in_date) . "',
+            `tax_id`   = '" . $xoopsDB->escape($tax_id) . "',
+            `status`   = '" . $xoopsDB->escape($status) . "',
+            `note`     = '" . $xoopsDB->escape($note) . "'
+            WHERE `rsn` = '{$rsn}'";
         $xoopsDB->queryF($sql) or Utility::web_error($sql);
-
-        return ($col === 'status') ? Tools::get_status_name($value) : $value;
     }
 
 

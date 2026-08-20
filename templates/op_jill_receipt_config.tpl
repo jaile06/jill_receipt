@@ -2,8 +2,8 @@
 <div class="container py-1">
 <form action="<{$smarty.server.PHP_SELF|escape}>" method="post" id="myForm">
     <div class="card">
-        <div class="card-header">
-            <i class="fa fa-cog"></i> <{$smarty.const._MD_JILLRECEIPT_CONFIG}>
+        <div class="card-header fw-bold fs-5">
+            <i class="fa fa-cog" aria-hidden="true"></i> <{$smarty.const._MD_JILLRECEIPT_CONFIG}>
         </div>
         <div class="card-body">
 
@@ -19,7 +19,7 @@
 
             <!--填報群組-->
             <div class="mb-1">
-                <label class="form-label fw-bold"><{$smarty.const._MI_JILLRECEIPT_RECEIPT_GROUP}></label>
+                <span class="form-label fw-bold d-block"><{$smarty.const._MI_JILLRECEIPT_RECEIPT_GROUP}></span>
                 <div class="d-flex flex-wrap gap-3 mt-2">
                     <{foreach from=$groupArr key=gid item=group_name}>
                         <div class="form-check">
@@ -41,7 +41,7 @@
             <div class="form-text mb-3"><{$smarty.const._MI_JILLRECEIPT_RECEIPT_MANAGER_DESC}></div>
 
             <!--送出-->
-            <div class="bar text-center">
+            <div class="bar text-center my-3">
                 <{$token_form|default:''}>
                 <input type="hidden" name="op" value="save_config">
                 <button type="submit" class="btn btn-primary"><i class="fa fa-floppy-disk" aria-hidden="true"></i> <{$smarty.const._TAD_SAVE}></button>

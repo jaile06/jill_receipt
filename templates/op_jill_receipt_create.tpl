@@ -1,5 +1,3 @@
-
-
 <!--套用formValidator驗證機制-->
 <form action="<{$smarty.server.PHP_SELF}>" method="post" id="myForm" enctype="multipart/form-data">
     <div class="row">
@@ -33,7 +31,7 @@
         <!--補助事由-->
         <div class="col-md-12">
             <div class="form-floating mb-3">
-                <textarea name="title" rows=8 id="title" class="form-control validate[required]" placeholder="<{$smarty.const._MD_JILLRECEIPT_TITLE}>"><{$title}></textarea>
+                <textarea name="title" rows="8" id="title" class="form-control validate[required]" placeholder="<{$smarty.const._MD_JILLRECEIPT_TITLE}>"><{$title}></textarea>
                 <label for="title"><{$smarty.const._MD_JILLRECEIPT_TITLE}></label>
             </div>
         </div>
@@ -49,10 +47,9 @@
 
     <!--收入日期、統一編號、是否製單、備註屬審核欄位，由審核人在審核清單填寫-->
 
-    <div class="bar text-center">
-
+    <div class="bar text-center my-3">
         <!--申請人員-->
-        <input type='hidden' name="uid" value="<{$uid}>">
+        <input type="hidden" name="uid" value="<{$uid}>">
         <{$token_form|default:''}>
         <input type="hidden" name="op" value="<{$next_op|default:''}>">
         <input type="hidden" name="rsn" value="<{$rsn}>">
