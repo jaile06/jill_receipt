@@ -10,7 +10,8 @@
             <!--入款帳戶-->
             <div class="mb-1">
                 <label class="form-label fw-bold" for="account_set"><{$smarty.const._MI_JILLRECEIPT_ACCOUNT_SET}></label>
-                <textarea name="account_set" id="account_set" rows="3" class="form-control validate[required]" placeholder="<{$smarty.const._MI_JILLRECEIPT_ACCOUNT_SET_DEFAULT}>"><{$account_set|escape:'htmlall':'UTF-8'}></textarea>
+                <!--placeholder 不可放預設值：validationEngine 的 required 會把「值 == placeholder」當成空白-->
+                <textarea name="account_set" id="account_set" rows="3" class="form-control validate[required]" placeholder="<{$smarty.const._MI_JILLRECEIPT_ACCOUNT_SET}>"><{$account_set|escape:'htmlall':'UTF-8'}></textarea>
             </div>
             <div class="form-text mb-3"><{$smarty.const._MI_JILLRECEIPT_ACCOUNT_SET_DESC}></div>
 
