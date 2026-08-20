@@ -44,17 +44,17 @@
                 <{foreach from=$all_jill_unit key=k item=data name=all_jill_unit}>
                     <tr id="tr_<{$data.usn}>">
                         <!--補助單位-->
-                        <td><a href="<{$xoops_url}>/modules/jill_receipt/set.php?usn=<{$data.usn}>" class="fw-semibold text-decoration-none"><{$data.unit}></a></td>
+                        <td><a href="<{$xoops_url}>/modules/jill_receipt/set.php?usn=<{$data.usn}>" class="fw-semibold text-primary text-decoration-none"><{$data.unit}></a></td>
 
                         <!--單位代碼-->
-                        <td class="text-center font-monospace"><{$data.unit_code}></td>
+                        <td class="text-center font-monospace text-dark"><{$data.unit_code}></td>
 
                         <{if $smarty.session.jill_receipt_adm|default:false}>
                             <td class="text-center nowrap">
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <a href="<{$xoops_url}>/modules/jill_receipt/set.php?op=jill_unit_edit&usn=<{$data.usn}>" class="btn btn-outline-secondary" aria-label="<{$smarty.const._TAD_EDIT}>"><i class="fa fa-pencil text-warning" aria-hidden="true"></i></a>
-                                    <a href="javascript:jill_unit_destroy_func(<{$data.usn}>);" class="btn btn-outline-secondary" aria-label="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash text-danger" aria-hidden="true"></i></a>
-                                    <span class="btn btn-outline-secondary" style="cursor: move;"><i class="fa fa-sort text-muted" aria-hidden="true"></i></span>
+                                    <a href="<{$xoops_url}>/modules/jill_receipt/set.php?op=jill_unit_edit&usn=<{$data.usn}>" class="btn btn-outline-dark" aria-label="<{$smarty.const._TAD_EDIT}>"><i class="fa fa-pencil text-dark" aria-hidden="true"></i></a>
+                                    <a href="javascript:jill_unit_destroy_func(<{$data.usn}>);" class="btn btn-outline-danger" aria-label="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></a>
+                                    <span class="btn btn-outline-dark" style="cursor: move;"><i class="fa fa-sort text-dark" aria-hidden="true"></i></span>
                                 </div>
                             </td>
                         <{/if}>
@@ -67,16 +67,16 @@
     <div class="bar"><{$bar|default:''}></div>
 <{else}>
     <div class="receipt-card p-5 text-center my-4">
-        <i class="fa-regular fa-folder-open fa-3x text-muted mb-3" aria-hidden="true"></i>
+        <i class="fa-regular fa-folder-open fa-3x text-aaa-muted mb-3" aria-hidden="true"></i>
         <{if $smarty.session.jill_receipt_adm|default:false}>
-            <p class="fs-5 text-secondary my-2"><{$smarty.const._TAD_EMPTY}></p>
+            <p class="fs-5 text-dark my-2"><{$smarty.const._TAD_EMPTY}></p>
             <div class="my-3">
                 <a href="<{$xoops_url}>/modules/jill_receipt/set.php?op=jill_unit_create" class="btn btn-primary shadow-sm">
                     <i class="fa fa-plus me-1" aria-hidden="true"></i> <{$smarty.const._TAD_ADD}>
                 </a>
             </div>
         <{else}>
-            <p class="fs-5 text-secondary my-0"><{$smarty.const._TAD_EMPTY}></p>
+            <p class="fs-5 text-dark my-0"><{$smarty.const._TAD_EMPTY}></p>
         <{/if}>
     </div>
 <{/if}>

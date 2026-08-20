@@ -4,11 +4,11 @@
             <i class="fa-solid fa-file-invoice text-primary me-2" aria-hidden="true"></i><{$account_name}>
         </h3>
         <div class="d-flex align-items-center gap-2">
-            <a href="<{$smarty.server.PHP_SELF}>" class="btn btn-sm btn-outline-secondary" aria-label="<{$smarty.const._TAD_BACK_PAGE}>">
+            <a href="<{$smarty.server.PHP_SELF}>" class="btn btn-sm btn-outline-dark" aria-label="<{$smarty.const._TAD_BACK_PAGE}>">
                 <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i> <{$smarty.const._TAD_BACK_PAGE}>
             </a>
             <{if $smarty.session.jill_receipt_adm|default:false or ($uid == $xoops_userid and $status == '0')}>
-                <a href="<{$xoops_url}>/modules/jill_receipt/index.php?op=jill_receipt_edit&rsn=<{$rsn}>" class="btn btn-sm btn-outline-warning text-dark" aria-label="<{$smarty.const._TAD_EDIT}>">
+                <a href="<{$xoops_url}>/modules/jill_receipt/index.php?op=jill_receipt_edit&rsn=<{$rsn}>" class="btn btn-sm btn-outline-dark" aria-label="<{$smarty.const._TAD_EDIT}>">
                     <i class="fa fa-pencil me-1" aria-hidden="true"></i> <{$smarty.const._TAD_EDIT}>
                 </a>
                 <a href="javascript:jill_receipt_destroy_func(<{$rsn}>);" class="btn btn-sm btn-outline-danger" aria-label="<{$smarty.const._TAD_DEL}>">
@@ -25,10 +25,10 @@
 
     <div class="p-4">
         <!-- 填報者與日期資訊條 -->
-        <div class="d-flex align-items-center flex-wrap gap-3 py-2 px-3 mb-4 bg-light rounded text-secondary border">
-            <div><i class="fa-solid fa-user-tie text-primary me-1" aria-hidden="true"></i><span class="fw-semibold text-dark"><{$uid_name}></span></div>
-            <div class="text-muted">|</div>
-            <div><i class="fa-regular fa-clock text-primary me-1" aria-hidden="true"></i><{$create_date}></div>
+        <div class="d-flex align-items-center flex-wrap gap-3 py-2 px-3 mb-4 bg-light rounded text-dark border">
+            <div><i class="fa-solid fa-user-tie text-primary me-1" aria-hidden="true"></i><span class="fw-bold text-dark"><{$uid_name}></span></div>
+            <div class="text-dark">|</div>
+            <div><i class="fa-regular fa-clock text-primary me-1" aria-hidden="true"></i><span class="text-dark"><{$create_date}></span></div>
             <div class="ms-auto">
                 <span class="badge badge-status-<{$status}> px-3 py-2 fs-6"><{$status_name}></span>
             </div>
@@ -37,7 +37,7 @@
         <!-- 補助事由 -->
         <{if $title|default:false}>
             <div class="mb-4">
-                <label class="info-label mb-2 d-block"><i class="fa-solid fa-heading text-primary me-1" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_TITLE}></label>
+                <label class="info-label mb-2 d-block text-dark fw-bold"><i class="fa-solid fa-heading text-primary me-1" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_TITLE}></label>
                 <div class="p-3 bg-light rounded border text-dark fs-5 fw-medium">
                     <{$title}>
                 </div>
@@ -49,24 +49,24 @@
             <caption style="caption-side: top;" class="visually-hidden"><{$account_name}> <{$smarty.const._MD_JILLRECEIPT_MYLIST}></caption>
             <tbody>
                 <tr>
-                    <th scope="row" class="w-25 bg-light text-dark fw-semibold"><i class="fa-solid fa-sitemap text-muted me-1" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_UNIT}></th>
+                    <th scope="row" class="w-25 bg-light text-dark fw-bold"><i class="fa-solid fa-sitemap text-dark me-1" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_UNIT}></th>
                     <td class="w-75"><span class="badge bg-light text-dark border fs-6"><{$unit}></span></td>
                 </tr>
                 <tr>
-                    <th scope="row" class="w-25 bg-light text-dark fw-semibold"><i class="fa-solid fa-dollar-sign text-muted me-1" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_AMOUNT}></th>
+                    <th scope="row" class="w-25 bg-light text-dark fw-bold"><i class="fa-solid fa-dollar-sign text-dark me-1" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_AMOUNT}></th>
                     <td class="w-75"><span class="receipt-amount fs-4">$<{$amount|number_format:0}></span></td>
                 </tr>
                 <tr>
-                    <th scope="row" class="w-25 bg-light text-dark fw-semibold"><i class="fa-regular fa-calendar-check text-muted me-1" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_IN_DATE}></th>
-                    <td class="w-75"><{$in_date|default:'<span class="text-muted">-</span>'}></td>
+                    <th scope="row" class="w-25 bg-light text-dark fw-bold"><i class="fa-regular fa-calendar-check text-dark me-1" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_IN_DATE}></th>
+                    <td class="w-75 text-dark"><{$in_date|default:'-'}></td>
                 </tr>
                 <tr>
-                    <th scope="row" class="w-25 bg-light text-dark fw-semibold"><i class="fa-solid fa-hashtag text-muted me-1" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_TAX_ID}></th>
-                    <td class="w-75 font-monospace"><{$tax_id|default:'<span class="text-muted">-</span>'}></td>
+                    <th scope="row" class="w-25 bg-light text-dark fw-bold"><i class="fa-solid fa-hashtag text-dark me-1" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_TAX_ID}></th>
+                    <td class="w-75 font-monospace text-dark"><{$tax_id|default:'-'}></td>
                 </tr>
                 <tr>
-                    <th scope="row" class="w-25 bg-light text-dark fw-semibold"><i class="fa-regular fa-note-sticky text-muted me-1" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_NOTE}></th>
-                    <td class="w-75"><{$note|default:'<span class="text-muted">-</span>'}></td>
+                    <th scope="row" class="w-25 bg-light text-dark fw-bold"><i class="fa-regular fa-note-sticky text-dark me-1" aria-hidden="true"></i><{$smarty.const._MD_JILLRECEIPT_NOTE}></th>
+                    <td class="w-75 text-dark"><{$note|default:'-'}></td>
                 </tr>
             </tbody>
         </table>
