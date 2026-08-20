@@ -1,5 +1,3 @@
-<!--模組設定表單（前台版的後台偏好設定）-->
-<div class="container py-1">
 <form action="<{$smarty.server.PHP_SELF|escape}>" method="post" id="myForm">
     <div class="card">
         <div class="card-header fw-bold fs-5">
@@ -49,7 +47,6 @@
         </div>
     </div>
 </form>
-</div>
 
 <script>
 // 送出前清洗：去掉句尾分隔符與多餘空白，避免存進一堆空項目
