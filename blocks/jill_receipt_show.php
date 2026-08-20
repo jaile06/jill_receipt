@@ -5,6 +5,11 @@ if (!class_exists('XoopsModules\Jill_receipt\Jill_receipt')) {
     require XOOPS_ROOT_PATH . '/modules/jill_receipt/preloads/autoloader.php';
 }
 
+// 區塊由 XOOPS 核心單獨渲染，不會載入模組 main 語言檔，Tools::get_status_name() 卻需要它
+if (!defined('_MD_JILLRECEIPT_STATUS0')) {
+    require_once __DIR__ . '/../language/tchinese_utf8/main.php';
+}
+
 //區塊主函式 (jill_receipt_show)：列出已製單的領據
 function jill_receipt_show($options)
 {
