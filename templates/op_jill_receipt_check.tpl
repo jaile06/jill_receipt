@@ -36,7 +36,7 @@
         </form>
     <{/foreach}>
 
-    <div class="receipt-card p-3 mb-4">
+    <div class="receipt-card p-3 mb-4 table-responsive">
         <table class="table table-sm table-receipt table-hover align-middle mb-0">
             <caption style="caption-side: top;" class="visually-hidden"><{$smarty.const._MD_JILLRECEIPT_CHECK}></caption>
             <thead>
