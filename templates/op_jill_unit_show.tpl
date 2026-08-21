@@ -4,7 +4,7 @@
             <i class="fa-solid fa-sitemap text-primary me-2" aria-hidden="true"></i><{$unit}>
         </h3>
         <div class="d-flex align-items-center gap-2">
-            <a href="<{$smarty.server.PHP_SELF}>#pane_unit" class="btn btn-sm btn-outline-dark" aria-label="<{$smarty.const._TAD_BACK_PAGE}>">
+            <a href="<{$smarty.server.SCRIPT_NAME}>#pane_unit" class="btn btn-sm btn-outline-dark" aria-label="<{$smarty.const._TAD_BACK_PAGE}>">
                 <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i> <{$smarty.const._TAD_BACK_PAGE}>
             </a>
             <{if $smarty.session.jill_receipt_adm|default:false}>

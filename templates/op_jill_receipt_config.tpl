@@ -1,4 +1,4 @@
-<form action="<{$smarty.server.PHP_SELF|escape}>" method="post" id="myForm">
+<form action="<{$smarty.server.SCRIPT_NAME}>" method="post" id="myForm">
     <div class="receipt-card max-w-800 overflow-hidden mb-4">
         <div class="receipt-header">
             <h4 class="my-0 text-dark fw-bold fs-5">

@@ -20,7 +20,7 @@ if (Request::getString('op') === 'jill_receipt_check_update') {
     $rsn       = Request::getInt('rsn');
     $statusTab = Request::getString('status_tab', '0');
     Jill_receipt::save_check($rsn);
-    header("location: {$_SERVER['PHP_SELF']}?op=jill_receipt_check&status={$statusTab}");
+    header("location: index.php?op=jill_receipt_check&status={$statusTab}");
     exit;
 }
 
@@ -43,7 +43,7 @@ switch($op){
     case 'jill_receipt_store':
         Utility::xoops_security_check(__FILE__, __LINE__);
         $rsn = Jill_receipt::store();
-        header("location: {$_SERVER['PHP_SELF']}?rsn=$rsn");
+        header("location: index.php?rsn=$rsn");
         exit;
 
     //更新資料
@@ -51,7 +51,7 @@ switch($op){
         Utility::xoops_security_check(__FILE__, __LINE__);
         $where_arr['rsn'] = $rsn;
         Jill_receipt::update($where_arr);
-        header("location: {$_SERVER['PHP_SELF']}?rsn=$rsn");
+        header("location: index.php?rsn=$rsn");
         exit;
 
     //新增用表單
@@ -67,8 +67,9 @@ switch($op){
 
     //刪除資料
     case 'jill_receipt_destroy':
+        Utility::xoops_security_check(__FILE__, __LINE__);
         Jill_receipt::destroy($rsn);
-        header("location: {$_SERVER['PHP_SELF']}");
+        header("location: index.php");
         exit;
 
     //列出所資料

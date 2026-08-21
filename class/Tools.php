@@ -80,12 +80,27 @@ class Tools
         if (is_array($where_arr)) {
             $and_where_arr = '';
             foreach ($where_arr as $col => $value) {
-                $and_where_arr .= !is_string($col) ? " and {$value}" : " and {$prefix}`{$col}` = '" . $xoopsDB->escape($value) . "'";
+                if (!is_string($col)) {
+                    continue; // 避免非字串 key 的 SQL 注入
+                }
+                $and_where_arr .= " and {$prefix}`{$col}` = '" . $xoopsDB->escape($value) . "'";
             }
         } else {
             $and_where_arr = $where_arr;
         }
         return $and_where_arr;
+    }
+
+    /**
+     * 刪除用的 GET 連結：自帶一次性 token，且不使用 $_SERVER['PHP_SELF']
+     * PHP_SELF 會夾帶 path-info（index.php/'+alert(1)+'），而 SweetAlert 是把網址原樣
+     * 塞進 JS 字串，等於反射型 XSS。
+     * SCRIPT_NAME 由伺服器決定、不含 path-info，是同樣好用但安全的來源。
+     */
+    public static function destroy_url(string $query): string
+    {
+        $token = $GLOBALS['xoopsSecurity']->createToken();
+        return htmlspecialchars($_SERVER['SCRIPT_NAME'], ENT_QUOTES) . "?XOOPS_TOKEN_REQUEST={$token}&{$query}";
     }
 
     // 取得資料庫顯示欄位
@@ -149,7 +164,7 @@ class Tools
         global $xoopsUser;
 
         //管理員一律放行
-        if (!empty($_SESSION['jill_receipt_adm'])) {
+        if (isset($xoopsUser) && is_object($xoopsUser) && $xoopsUser->isAdmin()) {
             return true;
         }
         if (!$xoopsUser) {
@@ -197,15 +212,15 @@ class Tools
      * 取得本模組偏好設定值
      * 在模組頁面直接讀 $xoopsModuleConfig；區塊或他模組情境則自行載入
      */
-    public static function config(string $name)
+    public static function config(string $name, bool $force_reload = false)
     {
         global $xoopsModuleConfig;
-        if (isset($xoopsModuleConfig[$name])) {
+        if (!$force_reload && isset($xoopsModuleConfig[$name])) {
             return $xoopsModuleConfig[$name];
         }
 
         static $cfg = null;
-        if ($cfg === null) {
+        if ($cfg === null || $force_reload) {
             $module = \XoopsModule::getByDirname('jill_receipt');
             $cfg = $module ? \xoops_gethandler('config')->getConfigList($module->getVar('mid')) : [];
         }
@@ -321,6 +336,7 @@ class Tools
         self::set_module_config('account_set', $account_set);
         self::set_module_config('receipt_manager', $receipt_manager);
         self::set_module_config('receipt_group', $receipt_group);
+        self::config('', true); // 更新後強制重置快取
     }
 
     //取得session

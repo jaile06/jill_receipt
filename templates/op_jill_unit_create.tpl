@@ -8,7 +8,7 @@
 
     <div class="p-4">
         <!--套用formValidator驗證機制-->
-        <form action="<{$smarty.server.PHP_SELF}>" method="post" id="myForm" enctype="multipart/form-data">
+        <form action="<{$smarty.server.SCRIPT_NAME}>" method="post" id="myForm" enctype="multipart/form-data">
             <div class="row g-3">
 
                 <!--補助單位-->
@@ -42,7 +42,7 @@
                 <{$token_form|default:''}>
                 <input type="hidden" name="op" value="<{$next_op|default:''}>">
 
-                <a href="<{$smarty.server.PHP_SELF}>#pane_unit" class="btn btn-outline-secondary me-2">
+                <a href="<{$smarty.server.SCRIPT_NAME}>#pane_unit" class="btn btn-outline-secondary me-2">
                     <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i> <{$smarty.const._TAD_BACK_PAGE}>
                 </a>
                 <button type="submit" class="btn btn-primary px-4 shadow-sm">

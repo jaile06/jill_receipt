@@ -35,6 +35,7 @@ define('_MD_JILLRECEIPT_ACCOUNTOPT', '請選擇入款帳戶');
 define('_MD_JILLRECEIPT_ILLEGAL', '非法入侵');
 define('_MD_JILLRECEIPT_NOPERM', '無操作權限');
 define('_MD_JILLRECEIPT_GROUPERROR', '請聯絡管理員將您加入領據填報群組');
+define('_MD_JILLRECEIPT_NO_QUERY_CONDITION', '無查詢條件');
 define('_MD_JILLRECEIPT_LOGIN', '請先登入才能填報領據');
 define('_MD_JILLRECEIPT_MYLIST', '我的領據');
 define('_MD_JILLRECEIPT_DATE_PLACEHOLDER', '0000-00-00');

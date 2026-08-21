@@ -43,7 +43,7 @@ class Jill_receipt
 
         //刪除確認的JS
         $SweetAlert   = new SweetAlert();
-        $SweetAlert->render('jill_receipt_destroy_func', "{$_SERVER['PHP_SELF']}?op=jill_receipt_destroy&rsn=", "rsn");
+        $SweetAlert->render('jill_receipt_destroy_func', Tools::destroy_url("op=jill_receipt_destroy&rsn="), "rsn");
         
         BootstrapTable::render();
 
@@ -121,7 +121,7 @@ class Jill_receipt
         global $xoopsTpl;
 
         if (empty($where_arr)) {
-            redirect_header($_SERVER['HTTP_REFERER'], 3, "無查詢條件：" . __FILE__ . __LINE__);
+            redirect_header(XOOPS_URL . '/modules/jill_receipt/index.php', 3, _MD_JILLRECEIPT_NO_QUERY_CONDITION);
         }
 
         $all = self::get($where_arr, $other_arr);
@@ -144,7 +144,7 @@ class Jill_receipt
 
 
         $SweetAlert   = new SweetAlert();
-        $SweetAlert->render('jill_receipt_destroy_func', "{$_SERVER['PHP_SELF']}?op=jill_receipt_destroy&rsn=", "rsn");
+        $SweetAlert->render('jill_receipt_destroy_func', Tools::destroy_url("op=jill_receipt_destroy&rsn="), "rsn");
 
         if ($mode == "return") {
             return $all;
@@ -164,7 +164,7 @@ class Jill_receipt
         global $xoopsDB;
 
         if (empty($where_arr)) {
-            redirect_header($_SERVER['HTTP_REFERER'], 3, "無查詢條件：" . __FILE__ . __LINE__);
+            redirect_header(XOOPS_URL . '/modules/jill_receipt/index.php', 3, _MD_JILLRECEIPT_NO_QUERY_CONDITION);
         }
 
         $and_sql = Tools::get_and_where($where_arr);
@@ -218,7 +218,7 @@ class Jill_receipt
 
             //一般使用者只有「尚未製單」才能編輯，管理員不受限
             if ($jill_receipt['status'] !== '0' && !Tools::can('admin')) {
-                redirect_header($_SERVER['PHP_SELF'], 3, _MD_JILLRECEIPT_NOPERM);
+                redirect_header(XOOPS_URL . '/modules/jill_receipt/index.php', 3, _MD_JILLRECEIPT_NOPERM);
             }
         }
 
@@ -331,7 +331,7 @@ class Jill_receipt
 
             //一般使用者只有「尚未製單」才能更新，管理員不受限
             if (($owner['status'] ?? '0') !== '0' && !Tools::can('admin')) {
-                redirect_header($_SERVER['PHP_SELF'], 3, _MD_JILLRECEIPT_NOPERM);
+                redirect_header(XOOPS_URL . '/modules/jill_receipt/index.php', 3, _MD_JILLRECEIPT_NOPERM);
             }
         } else {
             Tools::chk('admin');
@@ -386,7 +386,7 @@ class Jill_receipt
 
         //一般使用者只有「尚未製單」才能刪除，管理員不受限
         if (($owner['status'] ?? '0') !== '0' && !Tools::can('admin')) {
-            redirect_header($_SERVER['PHP_SELF'], 3, _MD_JILLRECEIPT_NOPERM);
+            redirect_header(XOOPS_URL . '/modules/jill_receipt/index.php', 3, _MD_JILLRECEIPT_NOPERM);
         }
 
         $and = '';

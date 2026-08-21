@@ -31,14 +31,14 @@ switch($op){
     case 'save_config':
         Utility::xoops_security_check(__FILE__, __LINE__);
         Tools::save_config();
-        header("location: {$_SERVER['PHP_SELF']}");
+        header("location: set.php");
         exit;
 
     //新增資料
     case 'jill_unit_store':
         Utility::xoops_security_check(__FILE__, __LINE__);
         $usn = Jill_unit::store();
-        header("location: {$_SERVER['PHP_SELF']}?usn=$usn");
+        header("location: set.php?usn=$usn");
         exit;
 
     //更新資料
@@ -46,7 +46,7 @@ switch($op){
         Utility::xoops_security_check(__FILE__, __LINE__);
         $where_arr['usn'] = $usn;
         Jill_unit::update($where_arr);
-        header("location: {$_SERVER['PHP_SELF']}?usn=$usn");
+        header("location: set.php?usn=$usn");
         exit;
 
     //新增用表單
@@ -62,8 +62,9 @@ switch($op){
 
     //刪除資料
     case 'jill_unit_destroy':
+        Utility::xoops_security_check(__FILE__, __LINE__);
         Jill_unit::destroy($usn);
-        header("location: {$_SERVER['PHP_SELF']}#pane_unit");
+        header("location: set.php#pane_unit");
         exit;
 
     //補助單位清單（單獨顯示，一般走預設的整合頁）
