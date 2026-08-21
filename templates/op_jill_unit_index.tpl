@@ -52,9 +52,9 @@
                         <{if $smarty.session.jill_receipt_adm|default:false}>
                             <td class="text-center nowrap">
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <a href="<{$xoops_url}>/modules/jill_receipt/set.php?op=jill_unit_edit&usn=<{$data.usn}>" class="btn btn-outline-dark" aria-label="<{$smarty.const._TAD_EDIT}>"><i class="fa fa-pencil text-dark" aria-hidden="true"></i></a>
+                                    <a href="<{$xoops_url}>/modules/jill_receipt/set.php?op=jill_unit_edit&usn=<{$data.usn}>" class="btn btn-outline-dark" aria-label="<{$smarty.const._TAD_EDIT}>"><i class="fa fa-pencil" aria-hidden="true"></i></a>
                                     <a href="javascript:jill_unit_destroy_func(<{$data.usn}>);" class="btn btn-outline-danger" aria-label="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></a>
-                                    <span class="btn btn-outline-dark" style="cursor: move;"><i class="fa fa-sort text-dark" aria-hidden="true"></i></span>
+                                    <span class="btn btn-outline-dark" style="cursor: move;"><i class="fa fa-sort" aria-hidden="true"></i></span>
                                 </div>
                             </td>
                         <{/if}>

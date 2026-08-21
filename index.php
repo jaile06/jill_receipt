@@ -104,8 +104,6 @@ switch($op){
 /*-----------秀出結果區--------------*/
 $xoopsTpl->assign('toolbar' , Utility::toolbar_bootstrap($interface_menu, false, $interface_icon));
 $xoopsTpl->assign('now_op', $op);
-// 以模組版本號當快取索引：升版才換 URL，平時瀏覽器可正常快取
-// （原本用 time()，每次請求 URL 都不同，等於永遠無法快取）
 $css_ver = $xoopsModule ? $xoopsModule->getVar('version') : 0;
 $xoTheme->addStylesheet("modules/jill_receipt/css/module.css?t={$css_ver}");
 $xoTheme->addStylesheet("modules/tadtools/css/vtb.css?t={$css_ver}");

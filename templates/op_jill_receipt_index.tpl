@@ -54,7 +54,7 @@
                         <td class="nowrap text-center">
                             <{if $smarty.session.jill_receipt_adm|default:false or ($data.uid == $xoops_userid and $data.status == '0')}>
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <a href="<{$xoops_url}>/modules/jill_receipt/index.php?op=jill_receipt_edit&rsn=<{$data.rsn}>" class="btn btn-outline-dark" aria-label="<{$smarty.const._TAD_EDIT}>"><i class="fa fa-pencil text-dark" aria-hidden="true"></i></a>
+                                    <a href="<{$xoops_url}>/modules/jill_receipt/index.php?op=jill_receipt_edit&rsn=<{$data.rsn}>" class="btn btn-outline-dark" aria-label="<{$smarty.const._TAD_EDIT}>"><i class="fa fa-pencil" aria-hidden="true"></i></a>
                                     <a href="javascript:jill_receipt_destroy_func(<{$data.rsn}>);" class="btn btn-outline-danger" aria-label="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></a>
                                 </div>
                             <{/if}>
