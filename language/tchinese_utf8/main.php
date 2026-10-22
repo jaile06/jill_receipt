@@ -40,4 +40,5 @@ define('_MD_JILLRECEIPT_LOGIN', '請先登入才能填報領據');
 define('_MD_JILLRECEIPT_MYLIST', '我的領據');
 define('_MD_JILLRECEIPT_DATE_PLACEHOLDER', '0000-00-00');
 define('_MD_JILLRECEIPT_TAX_PLACEHOLDER', '例 A123135465');
+define('_MD_JILLRECEIPT_SAVE_OK', '設定已儲存');
 

@@ -54,7 +54,7 @@
                                 <div class="btn-group btn-group-sm" role="group">
                                     <a href="<{$xoops_url}>/modules/jill_receipt/set.php?op=jill_unit_edit&usn=<{$data.usn}>" class="btn btn-outline-dark" aria-label="<{$smarty.const._TAD_EDIT}>"><i class="fa fa-pencil" aria-hidden="true"></i></a>
                                     <a href="javascript:jill_unit_destroy_func(<{$data.usn}>);" class="btn btn-outline-danger" aria-label="<{$smarty.const._TAD_DEL}>"><i class="fa fa-trash" aria-hidden="true"></i></a>
-                                    <span class="btn btn-outline-dark" style="cursor: move;"><i class="fa fa-sort" aria-hidden="true"></i></span>
+                                    <button type="button" class="btn btn-outline-dark" style="cursor: move;" aria-label="<{$smarty.const._TAD_DRAG_SORT|default:'拖曳排序'}>"><i class="fa fa-sort" aria-hidden="true"></i></button>
                                 </div>
                             </td>
                         <{/if}>

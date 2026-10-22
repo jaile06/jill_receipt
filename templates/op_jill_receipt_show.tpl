@@ -27,7 +27,7 @@
         <!-- 填報者與日期資訊條 -->
         <div class="d-flex align-items-center flex-wrap gap-3 py-2 px-3 mb-4 bg-light rounded text-dark border">
             <div><i class="fa-solid fa-user-tie text-primary me-1" aria-hidden="true"></i><span class="fw-bold text-dark"><{$uid_name}></span></div>
-            <div class="text-dark">|</div>
+            <div class="text-dark" aria-hidden="true">|</div>
             <div><i class="fa-regular fa-clock text-primary me-1" aria-hidden="true"></i><span class="text-dark"><{$create_date}></span></div>
             <div class="ms-auto">
                 <{if $status == '1'}>

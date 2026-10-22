@@ -31,7 +31,7 @@ switch($op){
     case 'save_config':
         Utility::xoops_security_check(__FILE__, __LINE__);
         Tools::save_config();
-        header("location: set.php");
+        redirect_header('set.php', 2, _MD_JILLRECEIPT_SAVE_OK);
         exit;
 
     //新增資料

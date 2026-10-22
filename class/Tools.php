@@ -176,9 +176,10 @@ class Tools
                 return (bool) array_intersect($xoopsUser->groups(), (array) self::config('receipt_group'));
 
             case 'manager':
-                //偏好設定容易夾雜空白，先去掉
-                $managers = explode(';', str_replace(' ', '', (string) self::config('receipt_manager')));
-                return in_array($xoopsUser->email(), $managers, true);
+                //偏好設定容易夾雜空白，先去掉；空白項目一併濾掉，避免空 email 誤判
+                $managers = array_filter(explode(';', str_replace(' ', '', (string) self::config('receipt_manager'))));
+                $email = (string) $xoopsUser->email();
+                return $email !== '' && in_array($email, $managers, true);
 
             case 'owner':
                 return $owner_uid > 0 && (int) $xoopsUser->uid() === $owner_uid;

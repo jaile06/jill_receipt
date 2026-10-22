@@ -4,10 +4,11 @@
     </h3>
 
     <!--依狀態切換清單-->
-    <ul class="nav nav-pills my-3 gap-2" role="tablist">
+    <nav aria-label="<{$smarty.const._MD_JILLRECEIPT_STATUS}>">
+    <ul class="nav nav-pills my-3 gap-2">
         <{foreach from=$statusArr key=code item=status_name}>
-            <li class="nav-item" role="presentation">
-                <a class="nav-link rounded-pill px-3 py-2 <{if $now_status == $code}>active shadow-sm bg-primary text-white<{else}>bg-light text-dark border<{/if}>" href="<{$xoops_url}>/modules/jill_receipt/index.php?op=jill_receipt_check&status=<{$code}>" role="tab" <{if $now_status == $code}>aria-selected="true"<{else}>aria-selected="false"<{/if}>>
+            <li class="nav-item">
+                <a class="nav-link rounded-pill px-3 py-2 <{if $now_status == $code}>active shadow-sm bg-primary text-white<{else}>bg-light text-dark border<{/if}>" href="<{$xoops_url}>/modules/jill_receipt/index.php?op=jill_receipt_check&status=<{$code}>" <{if $now_status == $code}>aria-current="page"<{/if}>>
                     <{if $code == '1'}>
                         <span class="badge bg-success text-white me-1">&bull;</span>
                     <{elseif $code == '2'}>
@@ -22,6 +23,7 @@
             </li>
         <{/foreach}>
     </ul>
+    </nav>
 </div>
 
 <{if $all_jill_receipt|default:false}>

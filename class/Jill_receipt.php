@@ -376,6 +376,7 @@ class Jill_receipt
     {
         global $xoopsDB;
 
+        $rsn = (int) $rsn;
         if(empty($rsn)) {
             return;
         }
@@ -389,14 +390,8 @@ class Jill_receipt
             redirect_header(XOOPS_URL . '/modules/jill_receipt/index.php', 3, _MD_JILLRECEIPT_NOPERM);
         }
 
-        $and = '';
-        if($rsn){
-        $and .= "and `rsn` = '$rsn'";
-    }
-    
-
         $sql = "DELETE FROM `" . $xoopsDB->prefix("jill_receipt") . "`
-        WHERE 1 $and";
+        WHERE `rsn` = '{$rsn}'";
         $xoopsDB->queryF($sql) or Utility::web_error($sql);
 
     }

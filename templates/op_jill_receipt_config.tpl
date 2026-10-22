@@ -20,10 +20,10 @@
             <hr class="my-4 text-dark">
 
             <!--填報群組-->
-            <div class="mb-4">
-                <span class="form-label fw-bold d-block text-dark">
+            <fieldset class="mb-4">
+                <legend class="form-label fw-bold d-block text-dark fs-6">
                     <i class="fa-solid fa-users text-primary me-1" aria-hidden="true"></i><{$smarty.const._MI_JILLRECEIPT_RECEIPT_GROUP}>
-                </span>
+                </legend>
                 <div class="d-flex flex-wrap gap-3 mt-2 p-3 bg-light rounded border border-secondary-subtle">
                     <{foreach from=$groupArr key=gid item=group_name}>
                         <div class="form-check">
@@ -33,7 +33,7 @@
                     <{/foreach}>
                 </div>
                 <div class="form-text mt-1 text-aaa-muted"><i class="fa-regular fa-circle-question me-1" aria-hidden="true"></i><{$smarty.const._MI_JILLRECEIPT_RECEIPT_GROUP_DESC}></div>
-            </div>
+            </fieldset>
 
             <hr class="my-4 text-dark">
 

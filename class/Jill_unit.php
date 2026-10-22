@@ -282,20 +282,15 @@ class Jill_unit
         global $xoopsDB;
         Tools::chk('admin');
 
+        $usn = (int) $usn;
         if(empty($usn)) {
             return;
         }
 
-        $and = '';
-        if($usn){
-        $and .= "and `usn` = '$usn'";
-    }
-    
-
         $sql = "DELETE FROM `" . $xoopsDB->prefix("jill_unit") . "`
-        WHERE 1 $and";
+        WHERE `usn` = '{$usn}'";
         $xoopsDB->queryF($sql) or Utility::web_error($sql);
-        
+
     }
 
 
