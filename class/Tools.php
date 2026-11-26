@@ -21,7 +21,7 @@ class Tools
             return $value;
         }
 
-        if ($mode == 'write' && in_array($key, $filter_arr['json'])) {
+        if ($mode == 'write' && isset($filter_arr['json']) && is_array($filter_arr['json']) && in_array($key, $filter_arr['json'])) {
             $value = json_encode($value, 256);
         }
 
@@ -52,11 +52,13 @@ class Tools
             } elseif (isset($filter_arr['json']) && in_array($key, $filter_arr['json'], true)) {
 
                 if ($mode == 'write') {
-                    $value = $xoopsDB->escape(trim($value));
+                    $value = $xoopsDB->escape(trim((string) $value));
                 } else {
-                    $value = json_decode($value, true);
-                    foreach ($value as $k => $v) {
-                        $value[$k] = self::filter($k, $v, $mode);
+                    $value = json_decode((string) $value, true);
+                    if (is_array($value)) {
+                        foreach ($value as $k => $v) {
+                            $value[$k] = self::filter($k, $v, $mode, $filter_arr);
+                        }
                     }
                 }
 
@@ -359,11 +361,7 @@ class Tools
 
         if ($_SESSION['now_user']) {
             if (!isset($_SESSION['SchoolCode'])) {
-                if (isset($_REQUEST['SchoolCode']) && $_REQUEST['SchoolCode']) {
-                    $_SESSION['SchoolCode'] = Request::getString('SchoolCode');
-                } else {
-                    $_SESSION['SchoolCode'] = ($xoopsUser) ? $xoopsUser->user_intrest() : false;
-                }
+                $_SESSION['SchoolCode'] = ($xoopsUser) ? $xoopsUser->user_intrest() : false;
             }
         }
     }

@@ -126,16 +126,12 @@ class Jill_receipt
 
         $all = self::get($where_arr, $other_arr);
         if (empty($all)) {
-            return false;
+            redirect_header(XOOPS_URL . '/modules/jill_receipt/index.php', 3, _TAD_EMPTY);
         }
 
         //只有本人或管理員（含審核人）能看單筆內容
         if (!Tools::can('manager')) {
             Tools::chk('owner', (int) $all['uid']);
-        }
-
-        foreach ($all as $key => $value) {
-            $all[$key] = Tools::filter($key, $value, 'read', self::$filter_arr);
         }
 
         //將 uid 編號轉換成使用者姓名（或帳號）
@@ -210,7 +206,7 @@ class Jill_receipt
         Tools::chk('receipt');
 
         //抓取預設值
-        $jill_receipt = (!empty($rsn)) ? self::get(['rsn' =>$rsn]) : [];
+        $jill_receipt = (!empty($rsn)) ? self::get(['rsn' => $rsn], [], '') : [];
 
         //編輯既有資料時，只有本人或管理員可以改
         if (!empty($jill_receipt)) {
@@ -340,7 +336,9 @@ class Jill_receipt
         $and = Tools::get_and_where($where_arr);
 
         if (!empty($data_arr)) {
-            $col_arr = [];
+            $allowed_cols = ['create_date', 'uid', 'in_date', 'tax_id', 'note', 'account', 'usn', 'title', 'amount', 'status'];
+            $data_arr     = array_intersect_key($data_arr, array_flip($allowed_cols));
+            $col_arr      = [];
 
             foreach ($data_arr as $key => $value) {
                 $value = Tools::filter($key, $value, 'write', self::$filter_arr);

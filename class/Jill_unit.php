@@ -116,10 +116,6 @@ class Jill_unit
             return false;
         }
 
-        foreach ($all as $key => $value) {
-            $all[$key] = Tools::filter($key, $value, 'read', self::$filter_arr);
-        }
-
         $SweetAlert   = new SweetAlert();
         $SweetAlert->render('jill_unit_destroy_func', Tools::destroy_url("op=jill_unit_destroy&usn="), "usn");
 
@@ -149,6 +145,9 @@ class Jill_unit
         $sql = "SELECT * FROM `" . $xoopsDB->prefix("jill_unit") . "` WHERE 1 $and_sql";
         $result = $xoopsDB->query($sql) or Utility::web_error($sql);
         $data = $xoopsDB->fetchArray($result);
+        if (empty($data)) {
+            return [];
+        }
         $data = Tools::filter_all_data($filter, $data, self::$filter_arr);
         
 
@@ -175,7 +174,7 @@ class Jill_unit
         Tools::chk('admin');
 
         //抓取預設值
-        $jill_unit = (!empty($usn)) ? self::get(['usn' =>$usn]) : [];
+        $jill_unit = (!empty($usn)) ? self::get(['usn' => $usn], [], '') : [];
 
         //預設值設定
         
@@ -248,7 +247,9 @@ class Jill_unit
         $and = Tools::get_and_where($where_arr);
 
         if (!empty($data_arr)) {
-            $col_arr = [];
+            $allowed_cols = ['unit', 'unit_code', 'is_enable', 'sort'];
+            $data_arr     = array_intersect_key($data_arr, array_flip($allowed_cols));
+            $col_arr      = [];
 
             foreach ($data_arr as $key => $value) {
                 $value = Tools::filter($key, $value, 'write', self::$filter_arr);
